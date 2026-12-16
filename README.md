@@ -24,6 +24,42 @@ Uninstall removes private app data; user-saved exports remain. Shared PNG cache
 is bounded to eight files. The app requests no camera, network or broad storage
 permission. It does not provide live camera, video conversion or subject cutout.
 
+## Architecture
+
+```
+Document picker (ACTION_OPEN_DOCUMENT)
+  → ImageDecoder (software bitmap, capped at 1600 px long edge)
+  → private copy at getFilesDir()/source.png
+  → AsciiEngine + AsciiCore
+      • crop + scaled Bitmap → single getPixels() read
+      • luminance + log-toe shadow curve + optional 5×5 edge-aware detail pass
+        (pre-tone buffers cached across tone/ramp/dither slider edits)
+      • contrast, brightness, gamma (skipped when 1.0), invert
+      • optional Floyd–Steinberg dithering → AsciiEngine.Grid
+  → TypingDrawing (photo underlay + cell-aligned opaque prefix + cursor)
+  → Clipboard / ACTION_CREATE_DOCUMENT / ResultProvider
+```
+
+Pure conversion math (`gridSize`, `validRamp`, luminance, shadow lift, detail
+filtering, tone mapping, dithering, `typedCount`, and grid formatting) lives in
+`AsciiCore` with no Android framework imports so it can be exercised directly
+by JVM unit tests.
+
+### Privacy, URI handling, and custom ramps
+
+- **No persistent URI grants:** `MainActivity` never calls
+  `takePersistableUriPermission` and does not retain the picker URI. It decodes
+  the URI once during import and stores only a single bounded private copy
+  (`source.png`). Backups and device transfer are disabled in `backup_rules.xml`.
+- **Read-only sharing:** `ResultProvider` serves only single-segment UUID `.png`
+  files inside `cache/exports/` in read-only mode (`"r"`), rejecting writes and
+  arbitrary paths. The cache is pruned to eight files.
+- **Custom ramp validation:** `AsciiCore.validRamp` (re-exported by
+  `RenderSettings.validRamp`) accepts only non-null strings of length `2–48`
+  containing printable ASCII characters (`32–126`) with at least two distinct
+  characters. Invalid edits show an inline error and retain the last valid grid;
+  the `RenderSettings` constructor falls back to the Classic ramp.
+
 ## Build
 
 Android 9 / API 28 is the declared minimum. The current debug build was tested
@@ -35,11 +71,11 @@ Set your SDK path with Android Studio's local.properties or ANDROID_HOME.
 
 Windows:
 
-    .\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+    .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 
 Linux/macOS:
 
-    ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+    ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 
 Output: app/build/outputs/apk/debug/app-debug.apk. It is debug-signed.
 Build tools/dependencies may need downloading; photo conversion is fully offline.
@@ -50,6 +86,17 @@ To install on a deliberately selected device:
     adb -s YOUR_SERIAL shell am start -n com.seanshaffer.phototoascii/.MainActivity
 
 ## Test
+
+Fast JVM unit tests in `app/src/test/` cover `AsciiCore` grid bounds, ramp
+validation, luminance/shadow endpoints, tone mapping, detail recovery,
+dithering, `typedCount`, and grid formatting:
+
+    ./gradlew :app:testDebugUnitTest
+
+GitHub Actions (`.github/workflows/ci.yml`) runs fixture preparation,
+`:app:testDebugUnitTest`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest`,
+and `:app:lintDebug` on pushes to any branch, pull requests to `main`, and
+manual dispatch.
 
 See [testing instructions](docs/TESTING.md) and the
 [V0.5 validation summary](docs/VALIDATION.md). Eighteen instrumented tests cover

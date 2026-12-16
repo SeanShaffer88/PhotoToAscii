@@ -26,10 +26,7 @@ public final class RenderSettings {
     public static RenderSettings defaults(){return new RenderSettings(80,0,AsciiEngine.RAMP,0,1,1,false,false);}
     public String ramp(){return style==5?custom:RAMPS[style];}
     public static boolean validRamp(String s){
-        if(s==null||s.length()<2||s.length()>48)return false;
-        boolean different=false;
-        for(int i=0;i<s.length();i++){if(s.charAt(i)<32||s.charAt(i)>126)return false;if(s.charAt(i)!=s.charAt(0))different=true;}
-        return different;
+        return AsciiCore.validRamp(s);
     }
     public static RenderSettings load(SharedPreferences p){
         return new RenderSettings(p.getInt("columns",80),p.getInt("style",0),p.getString("custom",AsciiEngine.RAMP),

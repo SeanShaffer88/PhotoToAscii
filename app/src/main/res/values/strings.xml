@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo to ASCII</string>
+    <string name="title_header">PHOTO / ASCII</string>
+    <string name="hint_default">One photo. A few thousand characters.</string>
+    <string name="hint_rendered">On-device / %1$d columns / %2$s</string>
+
+    <string name="action_choose_photo">Choose photo</string>
+    <string name="action_replay">Replay</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_adjust">Adjust</string>
+    <string name="action_done">Done</string>
+    <string name="action_hold_original">Hold original</string>
+    <string name="action_show_ascii">Show ASCII</string>
+    <string name="action_pace">Pace: %1$ds</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_save">Save</string>
+    <string name="action_share">Share</string>
+    <string name="action_recover_detail">Recover detail</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="status_ready_initial">READY / LOCAL ONLY</string>
+    <string name="status_ready_grid">READY / %1$d x %2$d / %3$d TONES</string>
+    <string name="status_reading_photo">READING PHOTO…</string>
+    <string name="status_read_failed">COULD NOT READ PHOTO / choose another</string>
+    <string name="status_sampling_tones">SAMPLING TONES…</string>
+    <string name="status_conversion_failed">CONVERSION FAILED / try lower density</string>
+    <string name="status_typing">TYPING / LINE %1$d OF %2$d / %3$d%%</string>
+    <string name="status_preparing_png">PREPARING PNG…</string>
+    <string name="status_preparing_text">PREPARING TEXT…</string>
+
+    <string name="editor_heading">RENDER SETTINGS</string>
+    <string name="label_density">Density / %1$d columns</string>
+    <string name="label_character_set">Character set</string>
+    <string name="hint_custom_ramp">Dark to light; leading space is kept</string>
+    <string name="error_invalid_ramp">Use 2–48 printable ASCII characters, including at least two different characters.</string>
+    <string name="label_shadow_detail">Shadow detail / %1$d%%</string>
+    <string name="label_smooth_shading">Smooth shading</string>
+    <string name="label_brightness">Brightness / %1$d</string>
+    <string name="label_contrast">Contrast / %1$.2f</string>
+    <string name="label_gamma">Gamma / %1$.2f</string>
+    <string name="label_crop">Center-square crop</string>
+    <string name="label_invert">Invert tones</string>
+
+    <string name="desc_thumbnail">Original photo thumbnail</string>
+    <string name="desc_compare">Hold to compare the original photo. Accessibility click toggles comparison.</string>
+    <string name="desc_density">Column density</string>
+    <string name="desc_custom_ramp">Custom ramp, dark to light</string>
+    <string name="desc_shadow_detail">Shadow detail</string>
+    <string name="desc_brightness">Brightness</string>
+    <string name="desc_contrast">Contrast</string>
+    <string name="desc_gamma">Gamma</string>
+    <string name="desc_terminal">ASCII image terminal</string>
+
+    <string name="a11y_reveal_started">Reveal started, %1$d seconds</string>
+    <string name="a11y_reveal_skipped">Reveal skipped</string>
+    <string name="a11y_reveal_complete">Reveal complete</string>
+    <string name="a11y_showing_original">Showing original photo</string>
+    <string name="a11y_showing_ascii">Showing ASCII image</string>
+
+    <string name="terminal_empty_prompt">&gt; choose a photo to begin</string>
+
+    <string name="dialog_pace_title">Reveal pace</string>
+    <string name="pace_6s">6 seconds / brisk</string>
+    <string name="pace_10s">10 seconds / deliberate</string>
+    <string name="pace_16s">16 seconds / unhurried</string>
+    <string name="dialog_share_title">Share result</string>
+    <string name="dialog_save_title">Save result</string>
+    <string name="export_format_text">Text (.txt)</string>
+    <string name="export_format_png">Image (.png)</string>
+    <string name="chooser_share_text">Share ASCII text</string>
+    <string name="chooser_share_image">Share ASCII image</string>
+    <string name="clip_label">ASCII image</string>
+
+    <string name="toast_detail_restored">Fine characters and shadow detail restored</string>
+    <string name="toast_copied">ASCII text copied</string>
+    <string name="toast_export_failed">Could not prepare export. Try a lower density.</string>
+    <string name="toast_export_expired">Export expired. Save again.</string>
+    <string name="toast_saved">Result saved</string>
+    <string name="toast_save_failed">Could not save. Choose another location.</string>
+</resources>
